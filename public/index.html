@@ -15,8 +15,6 @@
     }
     .card-shadow { box-shadow: 0 3px 10px rgba(180, 110, 40, 0.08); }
     .floating-shadow { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10); }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     input, textarea, select { user-select: text; }
   </style>
 </head>
@@ -44,7 +42,7 @@
       </div>
 
       <button id="toggleEditBtn" onclick="handleToggleEdit()" class="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl border border-orange-200 bg-orange-50/70 text-orange-700 font-semibold text-xs active:scale-95 transition">
-        <svg id="lockIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>
         </svg>
         <span id="toggleEditText">Buka Edit</span>
@@ -68,7 +66,6 @@
 
     <!-- TAB 1: DIAGRAM POHON -->
     <section id="tabDiagram" class="w-full h-full relative dot-bg overflow-hidden">
-      <!-- Banner Tips & Tambah Leluhur -->
       <div class="absolute top-3 left-3 right-16 z-20 flex flex-col gap-2 pointer-events-none max-w-md">
         <button id="addRootBtn" onclick="openAddModal(null, 'root')" class="hidden pointer-events-auto w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-1.5 active:scale-98 transition">
           <span>+ Tambah Leluhur / Buyut Utama</span>
@@ -78,7 +75,7 @@
         </div>
       </div>
 
-      <!-- KONTROL KANAN (MATA, PENSIL, TARGET, ZOOM) -->
+      <!-- KONTROL KANAN -->
       <div class="absolute top-3 right-3 z-20 flex flex-col gap-2">
         <div class="bg-white rounded-2xl border border-orange-100 floating-shadow p-1 flex flex-col gap-1">
           <button id="viewModeIconBtn" onclick="setViewMode()" title="Mode Lihat" class="w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center transition">
@@ -124,7 +121,7 @@
         </div>
       </div>
 
-      <!-- TOMBOL SIMPAN KE CLOUD (MUNCUL SAAT ADA PERUBAHAN DI MODE EDIT) -->
+      <!-- TOMBOL SIMPAN -->
       <button id="saveCloudBtn" onclick="saveToCloud()" class="hidden fixed bottom-20 right-4 z-30 w-16 h-16 rounded-full bg-orange-500 hover:bg-orange-600 text-white shadow-lg flex flex-col items-center justify-center active:scale-95 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
@@ -132,7 +129,7 @@
         <span class="text-[10px] font-bold mt-0.5">Simpan</span>
       </button>
 
-      <!-- PETA MINI (MINIMAP) -->
+      <!-- PETA MINI -->
       <div id="minimapBox" class="hidden sm:block fixed bottom-20 right-4 z-10 w-36 h-24 bg-white/95 border border-orange-200 rounded-xl floating-shadow p-1.5 pointer-events-none">
         <svg id="minimapSvg" class="w-full h-full"></svg>
         <span class="absolute bottom-1 left-2 text-[9px] font-semibold text-orange-700/80">Peta Pohon</span>
@@ -168,12 +165,11 @@
           </div>
         </div>
 
-        <!-- CADANGAN DATA PORTABEL (.JSON) -->
         <div class="bg-white rounded-2xl border border-orange-100 p-4 card-shadow space-y-3">
           <div>
             <h2 class="font-bold text-gray-900 text-sm">Cadangan Data Keluarga (Anti-Hilang)</h2>
             <p class="text-xs text-gray-500 mt-1 leading-relaxed">
-              Unduh seluruh silsilah menjadi satu file <b>.json</b> ke HP-mu. Jika suatu hari layanan cloud berubah atau data terhapus tidak sengaja, kamu cukup mengunggah ulang file ini.
+              Unduh seluruh silsilah menjadi satu file <b>.json</b> ke HP-mu sebagai arsip pribadi.
             </p>
           </div>
 
@@ -222,7 +218,7 @@
     </button>
   </nav>
 
-  <!-- MODAL PIN KELUARGA -->
+  <!-- MODAL PIN -->
   <div id="pinModal" class="hidden fixed inset-0 bg-black/45 backdrop-blur-xs z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-xs w-full p-5 floating-shadow">
       <h3 class="font-bold text-gray-900 text-base">Masukkan PIN Keluarga</h3>
@@ -238,7 +234,7 @@
     </div>
   </div>
 
-  <!-- PANEL DETAIL PROFIL (BOTTOM SHEET) -->
+  <!-- MODAL DETAIL PROFIL -->
   <div id="detailModal" class="hidden fixed inset-0 bg-black/40 z-40 flex items-end sm:items-center justify-center" onclick="if(event.target===this) closeDetailModal()">
     <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 max-h-[85vh] overflow-y-auto floating-shadow">
       <div class="w-10 h-1 bg-gray-200 rounded-full mx-auto mb-3 sm:hidden"></div>
@@ -246,7 +242,7 @@
     </div>
   </div>
 
-  <!-- MODAL FORM TAMBAH / EDIT ANGGOTA -->
+  <!-- MODAL FORM TAMBAH / EDIT -->
   <div id="formModal" class="hidden fixed inset-0 bg-black/45 z-50 flex items-end sm:items-center justify-center" onclick="if(event.target===this) closeFormModal()">
     <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 max-h-[90vh] overflow-y-auto floating-shadow">
       <h3 id="formTitle" class="font-bold text-gray-900 text-base mb-3">Tambah Anggota</h3>
@@ -311,11 +307,10 @@
     </div>
   </div>
 
-  <!-- TOAST NOTIFIKASI -->
+  <!-- TOAST -->
   <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-gray-900/90 text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg"></div>
 
   <script>
-    // STATE APLIKASI
     let state = {
       familyName: "Silsilah Keluarga Besar",
       members: [],
@@ -323,14 +318,13 @@
       pin: "",
       dirty: false,
       scale: 0.8,
-      panX: 60,
-      panY: 90,
+      panX: 40,
+      panY: 95,
       selectedId: null
     };
 
     let formContext = { mode: "add", relation: "root", targetId: null, editId: null };
 
-    // INISIALISASI DATA DARI CLOUDFLARE D1
     async function loadFromCloud() {
       try {
         const res = await fetch("/api/tree");
@@ -339,7 +333,7 @@
         if (Array.isArray(data.members)) state.members = data.members;
         state.dirty = false;
         renderAll();
-        setTimeout(centerTree, 80);
+        requestAnimationFrame(() => centerTree());
       } catch (e) {
         showToast("Gagal memuat data dari server");
       }
@@ -387,7 +381,6 @@
       else btn.classList.add("hidden");
     }
 
-    // MODE EDIT & PIN
     function handleToggleEdit() {
       if (state.editMode) {
         if (state.dirty && !confirm("Ada perubahan yang belum disimpan ke cloud. Tetap kunci mode edit?")) return;
@@ -483,7 +476,6 @@
       updateDirtyUI();
     }
 
-    // ALGORITMA TATA LETAK POHON (MULTI-PASANGAN SEJAJAR + URUTAN ANAK)
     const CARD_W = 132;
     const CARD_H = 114;
     const SPOUSE_GAP = 26;
@@ -514,13 +506,11 @@
       const lines = [];
       const visitedUnits = new Set();
 
-      // Cari akar (anggota yang tidak punya parentIds, dan bukan pasangan dari anggota yang punya parentIds)
       const hasParents = new Set(state.members.filter(m => m.parentIds && m.parentIds.length > 0).map(m => m.id));
       const roots = state.members.filter(m => {
         if (hasParents.has(m.id)) return false;
         const spouses = getSpousesOf(m);
         if (spouses.some(s => hasParents.has(s.id))) return false;
-        // Jika pasangan sama-sama tanpa orang tua, pilih yang Laki-laki atau yang muncul lebih dulu
         for (const s of spouses) {
           if (!hasParents.has(s.id)) {
             if (m.gender === "F" && s.gender === "M") return false;
@@ -538,7 +528,6 @@
         if (!primary) return { width: 0, units: [] };
         const spouses = getSpousesOf(primary);
 
-        // Kelompokkan anak per pasangan + anak tanpa pasangan kedua
         const marriageGroups = [];
         spouses.forEach((sp, idx) => {
           marriageGroups.push({
@@ -556,7 +545,6 @@
           });
         }
 
-        // Ukur lebar setiap sub-pohon anak
         let totalChildrenWidth = 0;
         marriageGroups.forEach(g => {
           g.childLayouts = g.children.map(ch => measureUnit(ch.id));
@@ -576,7 +564,6 @@
         if (!layout || !layout.primary) return;
         const { primary, spouses, marriageGroups, topRowWidth, totalChildrenWidth, unitWidth } = layout;
 
-        // Posisikan baris atas (Suami + Istri 1, Istri 2, ...) di tengah unitWidth
         let curTopX = startX + (unitWidth - topRowWidth) / 2;
         positions[primary.id] = { x: curTopX, y };
         const primaryCenterX = curTopX + CARD_W / 2;
@@ -589,20 +576,17 @@
           spouseCenters[sp.id] = curTopX + CARD_W / 2;
         });
 
-        // Posisikan anak-anak di bawah
         let curChildX = startX + (unitWidth - totalChildrenWidth) / 2;
         const childY = y + GEN_GAP;
 
         marriageGroups.forEach((g, gIdx) => {
           if (g.spouse) {
             const spCx = spouseCenters[g.spouse.id];
-            // Garis pernikahan horizontal
             const leftX = Math.min(primaryCenterX, spCx);
             const rightX = Math.max(primaryCenterX, spCx);
             lines.push({ x1: leftX, y1: midY, x2: rightX, y2: midY, type: "marriage" });
 
             if (g.children.length > 0) {
-              // Titik turun pernikahan (jika istri ke-2 dst, geser sedikit dekat kartu istri tersebut agar tidak tabrakan)
               const unionX = spouses.length > 1
                 ? (primaryCenterX * 0.3 + spCx * 0.7)
                 : (primaryCenterX + spCx) / 2;
@@ -657,10 +641,17 @@
         }
       });
 
+      // Pengaman ekstra: pastikan tidak ada anggota yang terlewat
+      state.members.forEach(m => {
+        if (!positions[m.id]) {
+          positions[m.id] = { x: globalX, y: 40 };
+          globalX += CARD_W + 30;
+        }
+      });
+
       return { positions, lines };
     }
 
-    // RENDER SEMUA KOMPONEN
     function renderAll() {
       document.getElementById("headerTitle").textContent = state.familyName;
       document.getElementById("familyNameInput").value = state.familyName;
@@ -682,7 +673,6 @@
     function getRoleLabel(member) {
       const parts = [];
       if (member.birthOrder) parts.push(`Anak ke-${member.birthOrder}`);
-      // Cek urutan pasangan jika menjadi pasangan ke-2 dst
       const mainSpouse = state.members.find(m => Array.isArray(m.spouseIds) && m.spouseIds.includes(member.id) && m.spouseIds.length > 1);
       if (mainSpouse) {
         const idx = mainSpouse.spouseIds.indexOf(member.id) + 1;
@@ -698,12 +688,10 @@
       const nodesEl = document.getElementById("treeNodes");
       const linesEl = document.getElementById("treeLines");
 
-      // Render garis SVG
       linesEl.innerHTML = lines.map(l =>
         `<line x1="${l.x1}" y1="${l.y1}" x2="${l.x2}" y2="${l.y2}" stroke="#e5a96d" stroke-width="2" stroke-linecap="round"/>`
       ).join("");
 
-      // Render kartu anggota
       nodesEl.innerHTML = state.members.map(m => {
         const pos = positions[m.id];
         if (!pos) return "";
@@ -782,7 +770,6 @@
       `).join("");
     }
 
-    // DETAIL PROFIL & AKSI EDIT
     function openDetailModal(id) {
       const m = getMember(id);
       if (!m) return;
@@ -859,7 +846,6 @@
       document.getElementById("detailModal").classList.add("hidden");
     }
 
-    // FORM TAMBAH & EDIT
     function openAddModal(targetId, relation) {
       if (!state.editMode) return;
       formContext = { mode: "add", relation, targetId, editId: null };
@@ -970,7 +956,6 @@
           }
         } else if (formContext.relation === "sibling" && target) {
           if (!target.parentIds || target.parentIds.length === 0) {
-            // Buat orang tua penghubung otomatis jika leluhur paling atas ditambah saudara
             const autoParentId = "m_p_" + Date.now().toString(36);
             state.members.push({
               id: autoParentId,
@@ -1012,7 +997,6 @@
       showToast("Judul diubah (tekan Simpan)");
     }
 
-    // BACKUP & RESTORE JSON
     function downloadBackup() {
       const dataStr = JSON.stringify({
         exportedAt: new Date().toISOString(),
@@ -1058,7 +1042,6 @@
       reader.readAsText(file);
     }
 
-    // PENCARIAN & NAVIGASI KANVAS
     function handleSearch(q) {
       const box = document.getElementById("searchResults");
       const clearBtn = document.getElementById("clearSearchBtn");
@@ -1122,7 +1105,7 @@
       const treeW = maxX - minX;
       state.scale = Math.min(0.95, Math.max(0.45, (vp.clientWidth - 40) / Math.max(treeW, 280)));
       state.panX = (vp.clientWidth - treeW * state.scale) / 2 - minX * state.scale;
-      state.panY = 85 - minY * state.scale;
+      state.panY = 95 - minY * state.scale;
       updateTransform();
     }
 
@@ -1137,7 +1120,6 @@
       document.getElementById("zoomLabel").textContent = Math.round(state.scale * 100) + "%";
     }
 
-    // GESTUR GESER (PAN) & PINCH-TO-ZOOM DI HP
     (function setupGestures() {
       const vp = document.getElementById("canvasViewport");
       let isDragging = false, startX = 0, startY = 0, initPinchDist = 0, initScale = 1;
@@ -1179,7 +1161,6 @@
       }, { passive: true });
     })();
 
-    // NAVIGASI TAB
     function switchTab(tab) {
       ["tabDiagram", "tabInfo", "tabProfiles"].forEach(id => document.getElementById(id).classList.add("hidden"));
       ["navDiagram", "navInfo", "navProfiles"].forEach(id => {
