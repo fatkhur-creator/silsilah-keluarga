@@ -1,5 +1,9 @@
 {
   "name": "silsilah-keluarga-kasbullah",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
-  "pages_build_output_dir": "."
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  }
 }
