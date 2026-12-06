@@ -5,5 +5,12 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "silsilah-db",
+      "database_id": "8776474f-b0b6-4027-8eca-247e80677220"
+    }
+  ]
 }
