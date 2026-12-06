@@ -2,10 +2,16 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Tangani API /api/tree
     if (url.pathname === "/api/tree") {
       if (request.method === "GET") {
         try {
+          if (!env.DB) {
+            return Response.json(
+              { error: "Database D1 (DB) belum terhubung di wrangler.jsonc" },
+              { status: 500 }
+            );
+          }
+
           const row = await env.DB.prepare(
             "SELECT data_json, updated_at FROM keluarga_state WHERE id = 1"
           ).first();
@@ -34,10 +40,18 @@ export default {
 
       if (request.method === "POST") {
         try {
-          const body = await request.json();
-          const expectedPin = String(env.EDIT_PIN || "123456");
+          const configuredPin = String(env.EDIT_PIN || "").trim();
+          if (!configuredPin) {
+            return Response.json(
+              { error: "EDIT_PIN belum diatur di Settings Cloudflare Worker!" },
+              { status: 500 }
+            );
+          }
 
-          if (String(body.pin || "") !== expectedPin) {
+          const body = await request.json();
+          const inputPin = String(body.pin || "").trim();
+
+          if (!inputPin || inputPin !== configuredPin) {
             return Response.json(
               { error: "PIN Keluarga salah!" },
               { status: 401 }
@@ -48,8 +62,15 @@ export default {
             return Response.json({ ok: true });
           }
 
+          if (!env.DB) {
+            return Response.json(
+              { error: "Database D1 (DB) belum terhubung" },
+              { status: 500 }
+            );
+          }
+
           const payload = JSON.stringify({
-            familyName: String(body.familyName || "Silsilah Keluarga Besar").slice(0, 100),
+            familyName: String(body.familyName || "Silsilah Keluarga Besar").slice(0, 120),
             members: Array.isArray(body.members) ? body.members : [],
           });
 
@@ -73,7 +94,6 @@ export default {
       }
     }
 
-    // Selain /api/tree, sajikan file tampilan (index.html)
     return env.ASSETS.fetch(request);
   },
 };
